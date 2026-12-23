@@ -1,6 +1,29 @@
-build
-out
-.cache
-.idea
-.vs
-.vscode
+# Visual Studio cache and user-specific files
+.vs/
+*.user
+*.userosscšev
+*.userprefs
+*.suo
+*.idb
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.obj
+*.pch
+*.ipch
+*.tlog
+*.lastbuildstate
+
+# Build outputs
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+out/
+
+# OS files
+Thumbs.db
+.DS_Store
