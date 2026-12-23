@@ -3,6 +3,7 @@ project(nea-sfml LANGUAGES CXX)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+list(PREPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/Modules")
 
 include(FetchContent)
 FetchContent_Declare(SFML
@@ -13,8 +14,16 @@ FetchContent_Declare(SFML
     SYSTEM)
 FetchContent_MakeAvailable(SFML)
 
-add_executable(main src/main.cpp)
-target_compile_features(main PRIVATE cxx_std_17)
+add_executable(main
+    src/main.cpp
+    src/genome.cpp
+    src/mutate.cpp
+    src/phenotype.cpp
+    include/genome.hpp
+    include/mutate.hpp
+    include/phenotype.hpp)
+target_include_directories(main PRIVATE include)
+target_compile_features(main PRIVATE cxx_std_20)
 target_link_libraries(main PRIVATE SFML::Graphics)
 
 set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT main)
