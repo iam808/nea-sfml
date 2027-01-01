@@ -3,11 +3,11 @@
 #include <cmath>
 #include <random>
 
-PhysicsWorld::PhysicsWorld(const SimConfig& cfg) : config(cfg) {
+SimulationScene::SimulationScene(const SimConfig& cfg) : config(cfg) {
     spawn_population(config.initial_cells);
 }
 
-void PhysicsWorld::spawn_population(int count) {
+void SimulationScene::spawn_population(int count) {
     cells.clear();
     cells.reserve(count);
 
@@ -26,7 +26,7 @@ void PhysicsWorld::spawn_population(int count) {
     }
 }
 
-void PhysicsWorld::step() {
+void SimulationScene::step() {
     const float dt = config.fixed_dt;
     const float drag = std::max(0.0f, 1.0f - (config.viscosity * dt));
     const float max_speed_sq = config.max_speed * config.max_speed;
@@ -52,7 +52,7 @@ void PhysicsWorld::step() {
     resolve_collisions();
 }
 
-void PhysicsWorld::resolve_bounds(Cell& c) const {
+void SimulationScene::resolve_bounds(Cell& c) const {
     if (c.pos.x - c.radius < 0.0f) {
         c.pos.x = c.radius;
         c.vel.x = -c.vel.x * config.wall_bounce;
@@ -72,7 +72,7 @@ void PhysicsWorld::resolve_bounds(Cell& c) const {
     }
 }
 
-void PhysicsWorld::resolve_collisions() {
+void SimulationScene::resolve_collisions() {
     const size_t n = cells.size();
     for (size_t i = 0; i < n; ++i) {
         for (size_t j = i + 1; j < n; ++j) {

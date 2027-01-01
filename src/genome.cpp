@@ -15,9 +15,9 @@ std::string Genome::getDNA() const {
     for (const auto& neuron : m_neurons) {
         dna += std::format("N {} {} {} {}\n",
             neuron.neuron_id,
-            static_cast<NeuronType>(neuron.type),
+            static_cast<int>(neuron.type),
             neuron.bias,
-            neuron.activation.index()
+            neuron.activation_value.index()
         );
     }
 
@@ -26,7 +26,7 @@ std::string Genome::getDNA() const {
             link.input_id,
             link.output_id,
             link.weight,
-            link.enabled ? 1 : 0,
+            link.enabled ? 1 : 0
         );
     }
     return dna;

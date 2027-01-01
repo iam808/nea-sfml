@@ -35,10 +35,10 @@ using Activation = std::variant<Empty, Sigmoid, ReLU, Threshold>;
 enum class NeuronType { in, out, hidden, bias };
 
 struct Neuron {             // NEURON
-    int neuronId;
-    NeuronType Type;
-    double Bias;
-    Activation ActivationValue;
+    int neuron_id;
+    NeuronType type;
+    double bias;
+    Activation activation_value;
 };
 
 struct Link {               // LINK
@@ -48,14 +48,13 @@ struct Link {               // LINK
     bool enabled;
 };
 
-class Genome {              // GENOEM
+struct Genome {              // GENOEM
     int m_genome_id;
     std::vector<Neuron> m_neurons;
     std::vector<Link> m_links;
     std::string m_name;
     std::string m_desc;
 
-public:
     Genome(int id, std::vector<Neuron> neurons, std::vector<Link> links);
 
     std::string getDNA() const; // get DNA 

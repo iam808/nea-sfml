@@ -16,4 +16,6 @@ public:
 private:
     void resolve_bounds(Cell& c) const;
     void resolve_collisions();
+
+
 };
